@@ -129,3 +129,35 @@ body {
     -webkit-tap-highlight-color: transparent;
     user-select: none;
 }
+
+
+
+/* =====================================
+   GERÇEK YÜZÜK ANİMASYONU
+===================================== */
+
+#gercek-yuzuk {
+    position: absolute;
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+
+    left: 50%;
+    bottom: 5px;
+
+    transform: translate(-50%, 35px) scale(0.7);
+    opacity: 0;
+
+    z-index: 5;
+
+    transition:
+        transform 1.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+        opacity 1s ease;
+}
+
+/* KUTU AÇILDIĞINDA YÜZÜK YÜKSELSİN */
+
+#yuzuk-kutusu.aciliyor #gercek-yuzuk {
+    opacity: 1;
+    transform: translate(-50%, -35px) scale(1);
+}
